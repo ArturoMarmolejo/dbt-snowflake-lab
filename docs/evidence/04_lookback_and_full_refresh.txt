@@ -1,0 +1,22 @@
+== incremental run after the two late rows
+[0m16:01:03  1 of 1 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 1[0m in 2.50s]
+[0m16:01:03  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== late rows present in fct_orders (110 should be missing)
+| ORDER_ID |          UPDATED_AT |
+| -------- | ------------------- |
+|      109 | 2026-12-02 07:30:00 |
+
+== full refresh recovers it
+[0m16:01:11  1 of 1 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 10[0m in 1.53s]
+[0m16:01:11  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== late rows after full refresh (both present)
+| ORDER_ID |          UPDATED_AT |
+| -------- | ------------------- |
+|      109 | 2026-12-02 07:30:00 |
+|      110 | 2026-12-01 08:00:00 |
+
+== totals
+| TOTAL_ROWS | DISTINCT_ORDERS |
+| ---------- | --------------- |
+|         10 |              10 |
+

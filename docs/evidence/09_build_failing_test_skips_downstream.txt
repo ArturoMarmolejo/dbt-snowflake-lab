@@ -1,0 +1,29 @@
+== dbt build with a bad row in the source
+[0m16:56:33  1 of 15 OK created sql view model ANALYTICS.stg_customers ...................... [[32mSUCCESS 1[0m in 0.39s]
+[0m16:56:33  5 of 15 PASS unique_stg_customers_customer_id .................................. [[32mPASS[0m in 0.29s]
+[0m16:56:33  2 of 15 OK created sql view model ANALYTICS.stg_orders ......................... [[32mSUCCESS 1[0m in 0.69s]
+[0m16:56:33  6 of 15 FAIL 1 assert_no_negative_amounts ...................................... [[31mFAIL 1[0m in 0.23s]
+[0m16:56:33  7 of 15 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.33s]
+[0m16:56:33  4 of 15 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.69s]
+[0m16:56:33  8 of 15 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 0.17s]
+[0m16:56:33  9 of 15 SKIP relation ANALYTICS.fct_orders ..................................... [[33mSKIP[0m]
+[0m16:56:33  10 of 15 SKIP test accepted_values_fct_orders_status__placed__shipped__cancelled  [[33mSKIP[0m]
+[0m16:56:33  11 of 15 SKIP test not_null_fct_orders_customer_id ............................. [[33mSKIP[0m]
+[0m16:56:33  12 of 15 SKIP test not_null_fct_orders_order_id ................................ [[33mSKIP[0m]
+[0m16:56:33  13 of 15 SKIP test relationships_fct_orders_customer_id__customer_id__ref_stg_customers_  [[33mSKIP[0m]
+[0m16:56:33  14 of 15 SKIP test unique_fct_orders_order_id .................................. [[33mSKIP[0m]
+[0m16:56:33  15 of 15 SKIP relation ANALYTICS.customer_order_summary ........................ [[33mSKIP[0m]
+[0m16:56:36  3 of 15 OK snapshotted ANALYTICS.customers_snapshot ............................ [[32mSUCCESS 0[0m in 3.76s]
+[0m16:56:37  [[31mERROR[0m]: in test assert_no_negative_amounts (tests/assert_no_negative_amounts.sql)
+[0m16:56:37    Got 1 result, configured to fail if != 0
+[0m16:56:37  Done. PASS=7 WARN=0 ERROR=1 SKIP=7 NO-OP=0 REUSED=0 TOTAL=15
+== is the bad order 111 in fct_orders? (expect no rows)
+Previewing inline node:
+| ORDER_ID | AMOUNT |
+| -------- | ------ |
+
+== rows in fct_orders (expect 10, unchanged)
+| TOTAL_ROWS |
+| ---------- |
+|         10 |
+

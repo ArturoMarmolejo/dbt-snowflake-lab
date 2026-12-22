@@ -1,0 +1,41 @@
+== columns BEFORE
+Previewing inline node:
+| COLUMN_NAME |
+| ----------- |
+| ORDER_ID    |
+| CUSTOMER_ID |
+| AMOUNT      |
+| STATUS      |
+| UPDATED_AT  |
+
+== incremental run with the new column
+[0m16:14:58  1 of 1 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 4[0m in 2.52s]
+[0m16:14:58  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== columns AFTER
+[0m16:15:00  
+Previewing inline node:
+| COLUMN_NAME |
+| ----------- |
+| ORDER_ID    |
+| CUSTOMER_ID |
+| AMOUNT      |
+| STATUS      |
+| UPDATED_AT  |
+
+== currency values (rows outside the lookback stay NULL)
+| CURRENCY | N |
+| -------- | - |
+| NULL     | 6 |
+| USD      | 4 |
+
+== columns AFTER (full list, --limit 20)
+Previewing inline node:
+| COLUMN_NAME |
+| ----------- |
+| ORDER_ID    |
+| CUSTOMER_ID |
+| AMOUNT      |
+| STATUS      |
+| UPDATED_AT  |
+| CURRENCY    |
+

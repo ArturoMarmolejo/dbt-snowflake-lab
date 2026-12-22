@@ -1,0 +1,16 @@
+== BEFORE rerun
+| TOTAL_ROWS | DISTINCT_ORDERS | TOTAL_AMOUNT |
+| ---------- | --------------- | ------------ |
+|          8 |               8 |       355.74 |
+
+== RERUN 1
+[0m15:56:47  1 of 1 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 3[0m in 2.30s]
+[0m15:56:47  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== RERUN 2
+[0m15:56:52  1 of 1 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 3[0m in 2.68s]
+[0m15:56:52  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== AFTER reruns
+| TOTAL_ROWS | DISTINCT_ORDERS | TOTAL_AMOUNT |
+| ---------- | --------------- | ------------ |
+|          8 |               8 |       355.74 |
+

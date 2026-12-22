@@ -1,0 +1,15 @@
+== SECOND snapshot (after the change)
+[0m16:33:39  1 of 1 OK snapshotted ANALYTICS.customers_snapshot ............................. [[32mSUCCESS 1[0m in 3.89s]
+[0m16:33:40  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=1
+== customer 2 history (two versions)
+Previewing inline node:
+| CUSTOMER_ID | CITY    |          UPDATED_AT |      DBT_VALID_FROM |        DBT_VALID_TO |
+| ----------- | ------- | ------------------- | ------------------- | ------------------- |
+|           2 | Boston  | 2026-12-01 09:00:00 | 2026-12-01 09:00:00 | 2026-12-02 10:00:00 |
+|           2 | Chicago | 2026-12-02 10:00:00 | 2026-12-02 10:00:00 |                     |
+
+== totals
+| TOTAL_VERSIONS | CURRENT_VERSIONS |
+| -------------- | ---------------- |
+|              6 |                5 |
+

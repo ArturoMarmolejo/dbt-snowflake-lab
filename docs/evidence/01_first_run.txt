@@ -1,0 +1,17 @@
+[0m15:32:01  Running with dbt=1.12.8
+[0m15:32:02  Registered adapter: snowflake=1.12.6
+[0m15:32:02  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m15:32:02  Found 2 models, 2 sources, 568 macros
+[0m15:32:02  
+[0m15:32:02  Concurrency: 4 threads (target='dev')
+[0m15:32:02  
+[0m15:32:04  1 of 2 START sql view model ANALYTICS.stg_orders ............................... [RUN]
+[0m15:32:04  1 of 2 OK created sql view model ANALYTICS.stg_orders .......................... [[32mSUCCESS 1[0m in 0.42s]
+[0m15:32:04  2 of 2 START sql incremental model ANALYTICS.fct_orders ........................ [RUN]
+[0m15:32:07  2 of 2 OK created sql incremental model ANALYTICS.fct_orders ................... [[32mSUCCESS 6[0m in 2.83s]
+[0m15:32:07  
+[0m15:32:07  Finished running 1 incremental model, 1 view model in 0 hours 0 minutes and 4.73 seconds (4.73s).
+[0m15:32:07  
+[0m15:32:07  [32mCompleted successfully[0m
+[0m15:32:07  
+[0m15:32:07  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2

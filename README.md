@@ -5,6 +5,8 @@ how to process only new data correctly, keep the history of changing records, an
 
 Source data: two raw tables (`customers`, `orders`) in `DBT_LAB.RAW`. dbt output goes to `DBT_LAB.ANALYTICS`.
 
+**Jinja challenge (branch `feature/jinja`):** see [docs/JINJA_NOTES.md](docs/JINJA_NOTES.md) and `docs/evidence/jinja/`.
+
 ## Project layout
 
 | Path | Purpose |

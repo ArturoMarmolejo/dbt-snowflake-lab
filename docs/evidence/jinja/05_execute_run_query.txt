@@ -1,0 +1,19 @@
+== compile (run_query asks Snowflake during compile)
+
+
+  
+  
+
+
+-- methods found at compile time: bank_transfer, card, gift_card, paypal
+select
+
+    count_if(payment_method = 'bank_transfer') as n_bank_transfer,
+
+    count_if(payment_method = 'card') as n_card,
+
+    count_if(payment_method = 'gift_card') as n_gift_card,
+
+    count_if(payment_method = 'paypal') as n_paypal
+
+from DBT_LAB.RAW.payments

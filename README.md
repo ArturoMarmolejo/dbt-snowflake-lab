@@ -5,6 +5,8 @@ how to process only new data correctly, keep the history of changing records, an
 
 Source data: two raw tables (`customers`, `orders`) in `DBT_LAB.RAW`. dbt output goes to `DBT_LAB.ANALYTICS`.
 
+**dbt foundations challenge (branch `feature/foundations`):** see [docs/FOUNDATIONS_NOTES.md](docs/FOUNDATIONS_NOTES.md) and `docs/evidence/foundations/`.
+
 ## Project layout
 
 | Path | Purpose |

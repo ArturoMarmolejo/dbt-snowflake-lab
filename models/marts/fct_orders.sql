@@ -8,13 +8,12 @@
 select
     order_id,
     customer_id,
-    amount,
-    status,
+    order_amount as amount,
+    order_status as status,
     updated_at,
     'USD' as currency
 from {{ ref('stg_orders') }}
 
 {% if is_incremental() %}
-  -- lookback: re-read the last 3 hours before the newest row already loaded
   where updated_at >= (select dateadd('hour', -3, max(updated_at)) from {{ this }})
 {% endif %}

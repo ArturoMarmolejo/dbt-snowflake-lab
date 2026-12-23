@@ -1,0 +1,42 @@
+[0m23:32:59  Running with dbt=1.12.8
+[0m23:32:59  Registered adapter: snowflake=1.12.6
+[0m23:33:00  Found 4 models, 1 snapshot, 10 data tests, 2 sources, 568 macros
+[0m23:33:00  
+[0m23:33:00  Concurrency: 4 threads (target='dev')
+[0m23:33:00  
+[0m23:33:02  1 of 15 START sql view model ANALYTICS.stg_customers ........................... [RUN]
+[0m23:33:02  2 of 15 START sql view model ANALYTICS.stg_orders .............................. [RUN]
+[0m23:33:02  3 of 15 START snapshot ANALYTICS.customers_snapshot ............................ [RUN]
+[0m23:33:02  1 of 15 OK created sql view model ANALYTICS.stg_customers ...................... [[32mSUCCESS 1[0m in 0.47s]
+[0m23:33:02  4 of 15 START test not_null_stg_customers_customer_id .......................... [RUN]
+[0m23:33:02  5 of 15 START test unique_stg_customers_customer_id ............................ [RUN]
+[0m23:33:03  2 of 15 OK created sql view model ANALYTICS.stg_orders ......................... [[32mSUCCESS 1[0m in 0.95s]
+[0m23:33:03  6 of 15 START test assert_no_negative_amounts .................................. [RUN]
+[0m23:33:03  5 of 15 PASS unique_stg_customers_customer_id .................................. [[32mPASS[0m in 0.88s]
+[0m23:33:03  7 of 15 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m23:33:03  4 of 15 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 1.02s]
+[0m23:33:03  8 of 15 START test unique_stg_orders_order_id .................................. [RUN]
+[0m23:33:03  7 of 15 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.31s]
+[0m23:33:03  6 of 15 PASS assert_no_negative_amounts ........................................ [[32mPASS[0m in 0.72s]
+[0m23:33:04  8 of 15 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 0.37s]
+[0m23:33:04  9 of 15 START sql incremental model ANALYTICS.fct_orders ....................... [RUN]
+[0m23:33:09  3 of 15 OK snapshotted ANALYTICS.customers_snapshot ............................ [[32mSUCCESS 0[0m in 7.22s]
+[0m23:33:09  9 of 15 OK created sql incremental model ANALYTICS.fct_orders .................. [[32mSUCCESS 4[0m in 5.65s]
+[0m23:33:09  10 of 15 START test accepted_values_fct_orders_status__placed__shipped__cancelled  [RUN]
+[0m23:33:09  11 of 15 START test not_null_fct_orders_customer_id ............................ [RUN]
+[0m23:33:09  12 of 15 START test not_null_fct_orders_order_id ............................... [RUN]
+[0m23:33:09  13 of 15 START test relationships_fct_orders_customer_id__customer_id__ref_stg_customers_  [RUN]
+[0m23:33:09  11 of 15 PASS not_null_fct_orders_customer_id .................................. [[32mPASS[0m in 0.24s]
+[0m23:33:09  14 of 15 START test unique_fct_orders_order_id ................................. [RUN]
+[0m23:33:10  12 of 15 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.40s]
+[0m23:33:10  14 of 15 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.17s]
+[0m23:33:10  10 of 15 PASS accepted_values_fct_orders_status__placed__shipped__cancelled .... [[32mPASS[0m in 0.47s]
+[0m23:33:10  13 of 15 PASS relationships_fct_orders_customer_id__customer_id__ref_stg_customers_  [[32mPASS[0m in 0.51s]
+[0m23:33:10  15 of 15 START sql table model ANALYTICS.customer_order_summary ................ [RUN]
+[0m23:33:11  15 of 15 OK created sql table model ANALYTICS.customer_order_summary ........... [[32mSUCCESS 5[0m in 1.60s]
+[0m23:33:12  
+[0m23:33:12  Finished running 1 incremental model, 1 snapshot, 1 table model, 10 data tests, 2 view models in 0 hours 0 minutes and 12.77 seconds (12.77s).
+[0m23:33:13  
+[0m23:33:13  [32mCompleted successfully[0m
+[0m23:33:13  
+[0m23:33:13  Done. PASS=15 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=15

@@ -1,0 +1,29 @@
+feature/foundations
+[0m23:44:02  2 of 16 OK created sql view model ANALYTICS.stg_orders ......................... [[32mSUCCESS 1[0m in 0.77s]
+[0m23:44:02  1 of 16 OK created sql view model ANALYTICS.stg_customers ...................... [[32mSUCCESS 1[0m in 0.77s]
+[0m23:44:03  6 of 16 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 0.93s]
+[0m23:44:03  4 of 16 PASS assert_no_negative_amounts ........................................ [[32mPASS[0m in 1.21s]
+[0m23:44:03  7 of 16 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.29s]
+[0m23:44:03  5 of 16 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 1.27s]
+[0m23:44:03  8 of 16 PASS unique_stg_customers_customer_id .................................. [[32mPASS[0m in 0.16s]
+[0m23:44:06  9 of 16 OK created sql incremental model ANALYTICS.fct_orders .................. [[32mSUCCESS 4[0m in 2.99s]
+[0m23:44:06  11 of 16 PASS not_null_fct_orders_customer_id .................................. [[32mPASS[0m in 0.18s]
+[0m23:44:06  10 of 16 PASS accepted_values_fct_orders_status__placed__shipped__cancelled .... [[32mPASS[0m in 0.22s]
+[0m23:44:06  12 of 16 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.22s]
+[0m23:44:06  13 of 16 PASS relationships_fct_orders_customer_id__customer_id__ref_stg_customers_  [[32mPASS[0m in 0.21s]
+[0m23:44:06  3 of 16 OK snapshotted ANALYTICS.customers_snapshot ............................ [[32mSUCCESS 0[0m in 5.51s]
+[0m23:44:07  14 of 16 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.46s]
+[0m23:44:10  15 of 16 OK created sql table model ANALYTICS.customer_order_summary ........... [[32mSUCCESS 5[0m in 2.93s]
+[0m23:44:10  16 of 16 OK created sql table model ANALYTICS.dim_customers .................... [[32mSUCCESS 5[0m in 3.32s]
+[0m23:44:11  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=16
+
+== dim_customers
+Previewing inline node:
+| CUSTOMER_ID | FULL_NAME    | EMAIL             | CITY_NAME | LIFETIME_ORDERS | LIFETIME_AMOUNT | ... |
+| ----------- | ------------ | ----------------- | --------- | --------------- | --------------- | --- |
+|           1 | Ana Torres   | ana@example.com   | Madrid    |               2 |           55.00 | ... |
+|           2 | Ben Carter   | ben@example.com   | Chicago   |               2 |           55.50 | ... |
+|           3 | Chloe Martin | chloe@example.com | Lyon      |               2 |          174.99 | ... |
+|           4 | Diego Ruiz   | diego@example.com | Valencia  |               2 |           80.00 | ... |
+|           5 | Emma Stone   | emma@example.com  | Denver    |               2 |           22.25 | ... |
+

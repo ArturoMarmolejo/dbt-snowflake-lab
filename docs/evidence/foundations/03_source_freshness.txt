@@ -1,0 +1,3 @@
+[0m03:32:21  Pulling freshness from warehouse metadata tables for 0 sources
+[0m03:32:21  1 of 1 START freshness of raw.orders ........................................... [RUN]
+[0m03:32:23  1 of 1 PASS freshness of raw.orders ............................................ [[32mPASS[0m in 1.90s]

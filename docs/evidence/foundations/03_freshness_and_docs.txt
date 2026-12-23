@@ -1,0 +1,8 @@
+== dbt source freshness
+[0m03:21:50  Pulling freshness from warehouse metadata tables for 0 sources
+[0m03:21:50  1 of 1 START freshness of raw.orders ........................................... [RUN]
+[0m03:21:51  1 of 1 PASS freshness of raw.orders ............................................ [[32mPASS[0m in 0.85s]
+[0m03:21:51  Done.
+
+== dbt docs generate
+[0m03:21:57  Catalog written to /home/arthu/dbt-snowflake-lab/target/catalog.json

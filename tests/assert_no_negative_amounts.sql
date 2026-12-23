@@ -1,5 +1,4 @@
 -- Business rule: an order amount can never be negative.
--- A singular test passes when it returns zero rows.
-select order_id, amount
+select order_id, order_amount
 from {{ ref('stg_orders') }}
-where amount < 0
+where order_amount < 0
